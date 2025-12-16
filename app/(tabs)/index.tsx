@@ -1,74 +1,130 @@
-import { Image, StyleSheet, Platform } from 'react-native';
+import 'react-native-gesture-handler';
+import { router, useRouter } from 'expo-router';
+import { View, Text, Image, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+export default function App() {
 
-export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12'
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          Tap the Explore tab to learn more about what's included in this starter app.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          When you're ready, run{' '}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+
+    //Deixa estilizar a página
+    <ScrollView>
+      <View style={styles.container}>
+
+        <Image source={require('@/assets/images/senai-logo.png')} style={styles.logo} />
+
+        <Text style={styles.texto}>Meus APP's</Text>
+
+        <Text style={styles.description}>Feitos por Maria Clara De A. Patta</Text>
+
+        <Image source={require('@/assets/images/eu.png')} style={styles.Image} />
+
+        <Text style={styles.description1}>Abaixo clique nos botões para acessar os projetos:</Text>
+
+        <TouchableOpacity style={styles.Button} onPress={() => router.push("/Fundamentos")}>Fundamentos</TouchableOpacity>
+
+        <TouchableOpacity style={styles.Button} onPress={() => router.push("/MeuComponente")}>Meu Componente</TouchableOpacity>
+
+        <TouchableOpacity style={styles.Button} onPress={() => router.push("/Saudacao")}>Saudação</TouchableOpacity>
+
+        <TouchableOpacity style={styles.Button} onPress={() => router.push("/ExemploJSX")}>ExemploJSX</TouchableOpacity>
+
+        <TouchableOpacity style={styles.Button} onPress={() => router.push("/TextInput")}>Atividade Form, Lista e Login</TouchableOpacity>
+
+        <TouchableOpacity style={styles.Button} onPress={() => router.push("/ExemploOnline")}>Exemplo Inline</TouchableOpacity>
+
+        <TouchableOpacity style={styles.Button} onPress={() => router.push("/ExemploStyleSheet")}>Exemplo StyleSheets</TouchableOpacity>
+
+        <TouchableOpacity style={styles.Button} onPress={() => router.push("/AtividadeEstilos")}>Atividade Estilos</TouchableOpacity>
+
+        <TouchableOpacity style={styles.Button} onPress={() => router.push("/LayoutFlexbox")}>Layout com Flexbox</TouchableOpacity>
+
+        <TouchableOpacity style={styles.Button} onPress={() => router.push("/AtividadeLayoutFlexbox")}>Ativida de Layout com Flexbox</TouchableOpacity>
+
+        <TouchableOpacity style={styles.Button} onPress={() => router.push("/AppRestaurante")}>App Restaurante</TouchableOpacity>
+
+        <TouchableOpacity style={styles.Button} onPress={() => router.push("/ListaReceitas")}>Lista de Receitas (Vó Lindaura)</TouchableOpacity>
+
+        <TouchableOpacity style={styles.Button} onPress={() => router.push("/ListaLivros")}>Café&Livros</TouchableOpacity>
+
+
+
+      </View>
+    </ScrollView>
+  )
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+
+  container: {
+    flex: 1, // Ocupa toda a tela
+    alignItems: 'center', // Centraliza horizontalmente
+    padding: 20, // Espaço entre a imagem e as bordas
+    backgroundColor: '#f0f0f0',
+  },
+
+  texto: {
+    fontSize: 24,
+    color: '#3a3132',
+    fontWeight: 'bold',
+  },
+
+  Image: {
+    width: 90,
+    height: 90,
+    borderRadius: 100,
+  },
+
+  logo: {
+    width: 220,
+    height: 55,
+    borderRadius: 10,
+    margin: 20,
+  },
+
+  description: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#0f4571',
+    marginTop: 10,
+    marginBottom: 10,
+    textAlign: 'center',
+  },
+
+  description1: {
+    fontSize: 14,
+    color: '#3a3132',
+    marginTop: 10,
+    marginBottom: 10,
+    textAlign: 'center',
+  },
+
+  Button: {
+    backgroundColor: '#386dbd',
+    color: '#fff',
+    fontFamily: 'Arial',
+    padding: 10,
+    borderRadius: 5,
+    width: 120,
+    marginTop: 10,
     alignItems: 'center',
-    gap: 8,
+    shadowColor: '#0f4571',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  Link: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: 'bold',
+    marginTop: 10,
+    marginBottom: 10,
+    textAlign: 'center',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
+
+
+})

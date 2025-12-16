@@ -1,0 +1,59 @@
+[
+  {
+    "category": "Entradas",
+    "items": [
+      {
+        "id": "ent001",
+        "name": "Bruschetta de tomate e manjericão",
+        "description": "Pão italiano com tomate fresco, manjericão e parmesão.",
+        "price": 25.00,
+        "image": "Brus.jpg"
+      },
+      {
+        "id": "ent002",
+        "name": "Caprese",
+        "description": "Mozzarella de búfala fresca, tomate cereja e manjericão.",
+        "price": 30.00,
+        "image": "Capre.jpg"
+      }
+    ]
+  },
+  {
+    "category": "Pratos Principais",
+    "items": [
+      {
+        "id": "pp001",
+        "name": "Risoto de camarão com limão siciliano",
+        "description": "Risoto cremoso com camarões frescos e limão siciliano.",
+        "price": 65.00,
+        "image": "Riso.jpg"
+      },
+      {
+        "id": "pp002",
+        "name": "Filé mignon com molho de cogumelos",
+        "description": "Filé mignon grelhado com molho e purê de batatas.",
+        "price": 75.00,
+        "image": "File.jpg"
+      }
+    ]
+  },
+  {
+    "category": "Sobremesas",
+    "items": [
+      {
+        "id": "sob001",
+        "name": "Mousse de chocolate belga",
+        "description": "Mousse cremosa de chocolate belga com frutas vermelhas.",
+        "price": 35.00,
+        "image": "Mous.jpg"
+      },
+      {
+        "id": "sob002",
+        "name": "Torta de maçã com crumble de canela",
+        "description": "Torta de maçã crocante com sorvete de creme artesanal.",
+        "price": 40.00,
+        "image": "Tor.jpg"
+      }
+    ]
+  }
+]
